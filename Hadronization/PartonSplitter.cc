@@ -150,14 +150,9 @@ void PartonSplitter::Init() {
 }
 
 void PartonSplitter::split(PVector & tagged) {
-  // set the gluon c tau once and for all
-  static bool first = true;
-
-  if(first) {
-    _gluonDistance = hbarc*getParticleData(spectrum()->gluonId())->constituentMass()/
-      ClusterHadronizationHandler::currentHandler()->minVirtuality2();
-    first = false;
-  }
+  // gluon c tau of this splitter's own sector
+  _gluonDistance = hbarc*getParticleData(spectrum()->gluonId())->constituentMass()/
+    ClusterHadronizationHandler::currentHandler()->minVirtuality2();
   // Copy incoming for the (possible sorting and) splitting
   PVector particles = tagged;
   // Switch to enhance strangeness

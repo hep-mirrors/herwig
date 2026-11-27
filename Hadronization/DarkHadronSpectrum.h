@@ -53,10 +53,13 @@ public:
    * Return the ids of all hadronizing quarks
    */
   virtual const vector<long>& hadronizingQuarks() const {
-    static vector<long> hadronizing = lightHadronizingQuarks();
-    static vector<long> heavy = heavyHadronizingQuarks();
-    hadronizing.insert(hadronizing.end(), heavy.begin(), heavy.end());
-    return hadronizing;
+    const vector<long> & light = lightHadronizingQuarks();
+    const vector<long> & heavy = heavyHadronizingQuarks();
+    vector<long> all(light);
+    all.insert(all.end(), heavy.begin(), heavy.end());
+    // only assign on a change, so nested calls never touch a vector being iterated
+    if (all != _hadronizingquarks) _hadronizingquarks = all;
+    return _hadronizingquarks;
   }
 
   /**
@@ -64,6 +67,7 @@ public:
    */
   virtual const vector<long>& lightHadronizingQuarks() const {
     if (long(_lightquarks.size()) != _nlightquarks) {
+      _lightquarks.clear();
       for (long il=0; il<_nlightquarks; il++) {
         _lightquarks.push_back(il+_DarkHadOffset+1);
       }
@@ -76,6 +80,7 @@ public:
    */
   virtual const vector<long>& heavyHadronizingQuarks() const {
     if (long(_heavyquarks.size()) != _nheavyquarks) {
+      _heavyquarks.clear();
       for (long il=0; il<_nheavyquarks; il++) {
         _heavyquarks.push_back(il+_DarkHadOffset+1+_nlightquarks);
       }
@@ -364,6 +369,11 @@ private:
    *  The pdgIds of the heavy quarks
    */
   mutable vector<long> _heavyquarks = {};
+
+  /**
+   * Light followed by heavy hadronizing quarks (cache for hadronizingQuarks())
+   */
+  mutable vector<long> _hadronizingquarks = {};
 
 };
 

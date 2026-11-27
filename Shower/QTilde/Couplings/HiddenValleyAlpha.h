@@ -41,7 +41,7 @@ public:
   HiddenValleyAlpha() : ShowerAlpha(), 
 			_qmin(0.630882*GeV), _asType(1), _asMaxNP(1.0),
 			_nloop(2),_thresopt(false),
-			_lambdain(0.208364*GeV),
+			_lambdain(0.208364*GeV),_lambdaopt(false),
 			_inopt(false),_alphain(0.118),
             _optInputScale(ZERO),_tolerance(1e-10),
             _maxtry(100),_alphamin(0.) {}

@@ -35,13 +35,15 @@ IBPtr HiddenValleyAlpha::fullclone() const {
 void HiddenValleyAlpha::persistentOutput(PersistentOStream & os) const {
   os << _asType << _asMaxNP << ounit(_qmin,GeV) << _nloop << _thresopt
      << ounit(_lambdain,GeV) << _tolerance << _maxtry << _alphamin
-     << ounit(_thresholds,GeV) << ounit(_lambda,GeV) << _ca << _cf << _tr << _nf_light;
+     << ounit(_thresholds,GeV) << ounit(_lambda,GeV) << _ca << _cf << _tr << _nf_light
+     << _lambdaopt << _inopt << _alphain << ounit(_optInputScale,GeV);
 }
 
 void HiddenValleyAlpha::persistentInput(PersistentIStream & is, int) {
   is >> _asType >> _asMaxNP >> iunit(_qmin,GeV) >> _nloop >> _thresopt
      >> iunit(_lambdain,GeV) >> _tolerance >> _maxtry >> _alphamin
-     >> iunit(_thresholds,GeV) >> iunit(_lambda,GeV) >> _ca >> _cf >> _tr >> _nf_light;
+     >> iunit(_thresholds,GeV) >> iunit(_lambda,GeV) >> _ca >> _cf >> _tr >> _nf_light
+     >> _lambdaopt >> _inopt >> _alphain >> iunit(_optInputScale,GeV);
 }
 
 ClassDescription<HiddenValleyAlpha> HiddenValleyAlpha::initHiddenValleyAlpha;
@@ -214,12 +216,13 @@ double HiddenValleyAlpha::value(const Energy2 scale) const {
 }
 
 double HiddenValleyAlpha::overestimateValue() const {
-  return scaleFactor() * _alphamin;
+  // _alphamin = value(sqr(_qmin)) already includes scaleFactor()
+  return _alphamin;
 }
 
-double HiddenValleyAlpha::ratio(const Energy2 scale,double) const {
+double HiddenValleyAlpha::ratio(const Energy2 scale,double factor) const {
   pair<short,Energy> nflam;
-  Energy q = sqrt(scale);
+  Energy q = factor*sqrt(scale);
   double val(0.);
   // special handling if the scale is less than Qmin
   if (q < _qmin) {
@@ -256,8 +259,8 @@ double HiddenValleyAlpha::ratio(const Energy2 scale,double) const {
     nflam = getLamNfTwoLoop(q);
     val = alphaS(q, nflam.second, nflam.first);
   }
-  // denominator
-  return val/_alphamin;
+  // denominator: value() = scaleFactor()*val and _alphamin already contains scaleFactor()
+  return scaleFactor()*val/_alphamin;
 }
 
 Energy HiddenValleyAlpha::computeLambda(Energy match,
@@ -297,7 +300,8 @@ void HiddenValleyAlpha::doinit() {
   _ca = model->CA();
   _cf = model->CF();
   _tr = model->TR();
-  // get the thresholds
+  // get the thresholds (cleared first, doinit may be called more than once)
+  _thresholds.clear();
   _thresholds.push_back(_qmin);
   _nf_light = 0;
   for(unsigned int ix=1;ix<=model->NF();++ix) {
