@@ -160,7 +160,9 @@ void PartnerFinder::setInitialEvolutionScales(const ShowerParticleVector &partic
   }
   else
     assert(false);
-  if (darkInteraction) {
+  // additional dark pass for a combined SM+dark shower
+  // (a pure DARK shower has already been handled above)
+  if (darkInteraction && type!=ShowerInteraction::DARK) {
     setInitialDARKEvolutionScales(particles,isDecayCase,setPartners);
   }
   // \todo EW scales here
@@ -222,12 +224,10 @@ void PartnerFinder::setInitialQCDEvolutionScales(const ShowerParticleVector &par
     int position = -1;
     for(size_t ix=0; ix< partners.size(); ++ix) {
       scales.push_back(calculateInitialEvolutionScales(ShowerPPair(sp, partners[ix].second),isDecayCase));
-      if (!setPartners && partners[ix].second) position = ix;
+      if (!setPartners && sp->partner()==partners[ix].second) position = ix;
     }
-    assert(setPartners || position >= 0);
-
-    // set partners if required
-    if (setPartners) {
+    // set partners if required, or if the existing partner is not a candidate
+    if (setPartners || position < 0) {
       // In the case of more than one candidate colour partners,
       //	       there are now two approaches to choosing the partner. The
       //	       first method is based on two assumptions:
@@ -660,12 +660,10 @@ void PartnerFinder::setInitialDARKEvolutionScales(const ShowerParticleVector &pa
 							  isDecayCase
 						)
 					);
-					if (!setPartners && partners[ix].second) position = ix;
+					if (!setPartners && sp->partner()==partners[ix].second) position = ix;
 			}
-			assert(setPartners || position >= 0);
-
-			// set partners if required
-			if (setPartners) {
+			// set partners if required, or if the existing partner is not a candidate
+			if (setPartners || position < 0) {
 					// random choice of partner
 					position = UseRandom::irnd(partners.size());
           // set the evolution partner

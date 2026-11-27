@@ -147,6 +147,11 @@ public:
    *  Access to the PartnerFinder object
    */
   tPartnerFinderPtr partnerFinder() const { return _partnerfinder; }
+
+  /**
+   *  Whether dark interactions are also included in the shower
+   */
+  bool darkInteraction() const { return darkInteraction_; }
   
   /**
    * Get the tree

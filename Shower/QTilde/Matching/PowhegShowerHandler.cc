@@ -445,7 +445,7 @@ PotentialTree PowhegShowerHandler::doClustering(tSubProPtr real,ShowerTreePtr sh
     try {
       partnerFinder()
 	->setInitialEvolutionScales(branchingParticles,false,
-				    ShowerInteraction::QCD,true);
+				    ShowerInteraction::QCD,darkInteraction(),true);
     }
     catch( Exception & e ) {
       generator()->log() << "Problem in set evolution scales in "

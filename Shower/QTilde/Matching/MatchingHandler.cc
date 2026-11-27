@@ -549,7 +549,7 @@ double MatchingHandler::getDiagram(PotentialTree & tree) {
   // find the colour partners
   partnerFinder()
     ->setInitialEvolutionScales(branchingParticles,false,
-				ShowerInteraction::QCD,true);
+				ShowerInteraction::QCD,false,true);
   for(unsigned int ix=0;ix<branchingParticles.size();++ix) {
     if(branchingParticles[ix]->partner()) {
       HardBranchingPtr partner = branchingMap[branchingParticles[ix]->partner()];

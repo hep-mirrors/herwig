@@ -2033,7 +2033,7 @@ void QTildeShowerHandler::connectTrees(ShowerTreePtr showerTree,
     particles.push_back((*cit)->branchingParticle());
   }
   partnerFinder()->
-    setInitialEvolutionScales(particles,!hard,interaction_,true);
+    setInitialEvolutionScales(particles,!hard,interaction_,darkInteraction_,true);
   hardTree->partnersSet(true);
   // inverse reconstruction
   if(hard) {
@@ -2603,7 +2603,7 @@ void QTildeShowerHandler:: convertHardTree(bool hard,ShowerInteraction type) {
   hardTree(HardTreePtr());
   // Set the initial evolution scales
   partnerFinder()->
-    setInitialEvolutionScales(particles,!hard,type,!_hardtree);
+    setInitialEvolutionScales(particles,!hard,type,darkInteraction_,!_hardtree);
 }
 
 Branching QTildeShowerHandler::selectTimeLikeBranching(tShowerParticlePtr particle,
