@@ -667,8 +667,8 @@ bool StandardModelHadronSpectrum::hasCharm(tcPDPtr par1, tcPDPtr par2, tcPDPtr p
 	 (abs(id1)/10)%10   == ThePEG::ParticleID::c) );
   } 
   else {
- long id2 = par2 ? par1->id(): 0;
- long id3 = par3 ? par1->id(): 0;
+ long id2 = par2 ? par2->id(): 0;
+ long id3 = par3 ? par3->id(): 0;
     return 
       abs(id1) == ThePEG::ParticleID::c  ||  isDiquarkWithC(par1)  || 
       abs(id2) == ThePEG::ParticleID::c  ||  isDiquarkWithC(par2)  || 

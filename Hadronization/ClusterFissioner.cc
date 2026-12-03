@@ -880,7 +880,7 @@ ClusterFissioner::cutThree(ClusterPtr & cluster, tPVector & finalhadrons,
 
     double weightMasses = drawNewMasses(mmax, soft1, soft2, pClu1, pClu2,
 					    ptrQ[iq1], pQ1, newPtr1, pQone,
-					    newPtr2, pQtwo, ptrQ[iq1], pQ2);
+					    newPtr2, pQtwo, ptrQ[iq2], pQ2);
 
 		if (weightMasses == 0.0) continue;
 
@@ -1691,8 +1691,8 @@ bool ClusterFissioner::isHeavy(tcClusterPtr clu) {
 		}
 	}
 	// different parameters for exotic, bottom and charm clusters
-	double clpow = !spectrum()->isExotic(cptr[0],cptr[1],cptr[1]) ? _clPowLight : _clPowExotic;
-	Energy clmax = !spectrum()->isExotic(cptr[0],cptr[1],cptr[1]) ? _clMaxLight : _clMaxExotic;
+	double clpow = !spectrum()->isExotic(cptr[0],cptr[1],cptr[2]) ? _clPowLight : _clPowExotic;
+	Energy clmax = !spectrum()->isExotic(cptr[0],cptr[1],cptr[2]) ? _clMaxLight : _clMaxExotic;
 	// if no heavy quark is found in the cluster, but diquarks are present use 
 	// different ClMax and ClPow
 	if ( hasDiquark) {
@@ -1701,7 +1701,7 @@ bool ClusterFissioner::isHeavy(tcClusterPtr clu) {
 	}
 
 	for ( const long& id : spectrum()->heavyHadronizingQuarks() ) {
-		if ( spectrum()->hasHeavy(id,cptr[0],cptr[1],cptr[1])) {
+		if ( spectrum()->hasHeavy(id,cptr[0],cptr[1],cptr[2])) {
 			clpow = _clPowHeavy[id];
 			clmax = _clMaxHeavy[id];
 		}
